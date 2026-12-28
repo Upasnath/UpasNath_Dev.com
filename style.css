@@ -533,3 +533,12 @@ footer p {
 .proc-card {
   text-align: left;
 }
+
+.erp-modules {
+  margin-bottom: 2rem;
+}
+
+.proc-sub {
+  text-align: center;
+  margin: 1rem 0 0;
+}
