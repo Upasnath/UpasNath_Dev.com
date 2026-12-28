@@ -497,3 +497,39 @@ footer p {
   object-fit: cover;
   border-radius: 50%;
 }
+
+#procurement {
+  position: relative;
+}
+
+.proc-intro {
+  max-width: 50rem;
+  margin: 1.5rem auto;
+  text-align: center;
+  line-height: 1.6;
+}
+
+.proc-flow {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 1rem 0 0;
+}
+
+.flow-step {
+  border: rgb(53, 53, 53) 0.1rem solid;
+  border-radius: 2rem;
+  padding: 0.5rem 1rem;
+  font-weight: 600;
+}
+
+.flow-arrow {
+  font-size: 1.5rem;
+  color: rgb(85, 85, 85);
+}
+
+.proc-card {
+  text-align: left;
+}
