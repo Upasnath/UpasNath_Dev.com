@@ -23,16 +23,17 @@ p{color:var(--muted)}
 /* header */
 .top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .bar{display:flex;align-items:center;justify-content:space-between;height:68px}
-.brand{font-weight:800;font-size:19px;color:var(--ink);text-decoration:none;display:flex;align-items:baseline;gap:10px}
-.brand span{font-weight:600;font-size:13px;color:var(--teal)}
+.brand{font-weight:800;font-size:19px;color:var(--ink);text-decoration:none;white-space:nowrap}
+.brand span{font-weight:600;font-size:13px;color:var(--teal);margin-left:10px}
 nav{display:flex;align-items:center;gap:28px}
-nav ul{display:flex;gap:26px}
-nav ul a{color:var(--muted);text-decoration:none;font-weight:500}
+nav ul{display:flex}
+nav ul li+li{margin-left:26px}
+nav ul a{color:var(--muted);text-decoration:none;font-weight:500;white-space:nowrap}
 nav ul a:hover{color:var(--teal)}
 .menu{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer;flex-direction:column;justify-content:center;align-items:center;gap:5px}
 .menu span{width:24px;height:2px;background:var(--ink)}
 /* buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:10px;background:var(--teal);color:#fff;font-weight:600;text-decoration:none;border:2px solid var(--teal);transition:background .2s,color .2s}
+.btn{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:10px;background:var(--teal);color:#fff;font-weight:600;text-decoration:none;border:2px solid var(--teal);transition:background .2s,color .2s}
 .btn:hover{background:var(--teal2);border-color:var(--teal2)}
 .btn.sm{min-height:42px;padding:0 18px;font-size:15px}
 .btn.ghost{background:#fff;color:var(--teal)}
@@ -45,7 +46,7 @@ nav ul a:hover{color:var(--teal)}
 /* hero */
 .hero{border-bottom:1px solid var(--line);background:linear-gradient(180deg,var(--soft) 0%,#fff 70%)}
 .hero-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.9fr);gap:56px;align-items:center;padding-top:72px;padding-bottom:72px}
-.avail{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px;margin-bottom:22px}
+.avail{width:max-content;max-width:100%;display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px;margin-bottom:22px}
 .dot{width:8px;height:8px;border-radius:50%;background:#16a34a}
 .role{font-size:clamp(19px,2.2vw,24px);font-weight:700;color:var(--teal);margin:14px 0 16px}
 .intro{font-size:18px;max-width:600px;margin-bottom:28px}
@@ -53,7 +54,7 @@ nav ul a:hover{color:var(--teal)}
 .facts dt{font-weight:800;font-size:20px;color:var(--ink)}
 .facts dd{font-size:14px;color:var(--muted)}
 .portrait{justify-self:end;width:100%;max-width:380px}
-.portrait img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:24px;box-shadow:0 24px 60px rgba(11,93,99,.22)}
+.portrait img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;object-position:50% 20%;border-radius:24px;box-shadow:0 24px 60px rgba(11,93,99,.22)}
 /* cases */
 .cases{display:grid;gap:28px}
 .case{display:grid;grid-template-columns:200px minmax(0,1fr);border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#fff}
@@ -94,8 +95,8 @@ nav ul a:hover{color:var(--teal)}
 .mods li{padding:16px 18px;border:1px solid #27403f;border-radius:12px;background:#132020;font-weight:600}
 .flow-title{margin:44px 0 16px;font-size:20px}
 .flow{display:flex;flex-wrap:wrap;gap:10px;counter-reset:f}
-.flow li{counter-increment:f;display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:999px;background:var(--teal);font-weight:600}
-.flow li:before{content:counter(f);display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#fff;color:var(--teal);font-size:13px;font-weight:800}
+.flow li{display:flex;align-items:center;padding:10px 16px 10px 10px;border-radius:999px;background:var(--teal);font-weight:600}
+.flow b{display:inline-block;width:26px;height:26px;line-height:26px;text-align:center;border-radius:50%;background:#fff;color:var(--teal);font-size:13px;font-weight:800;margin-right:10px;flex:none}
 /* products */
 .prods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 .prod{border:1px solid var(--line);border-radius:16px;padding:26px}
@@ -128,12 +129,19 @@ nav ul a:hover{color:var(--teal)}
   .menu{display:flex}
   nav{display:none;position:absolute;top:68px;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:0;padding:8px 24px 20px}
   nav.open{display:flex}
-  nav ul{flex-direction:column;gap:0}
+  nav ul{flex-direction:column}
+  nav ul li+li{margin-left:0}
   nav ul a{display:block;padding:12px 0;font-size:17px}
   nav .btn{margin-top:8px}
   .hero-grid{grid-template-columns:1fr;gap:32px;padding-top:40px;padding-bottom:48px}
-  .portrait{order:-1;justify-self:start;max-width:180px}
-  .portrait img{border-radius:20px}
+  .portrait{order:-1;justify-self:center;width:140px;max-width:140px}
+  .portrait img{border-radius:50%;box-shadow:0 12px 30px rgba(11,93,99,.25)}
+  .hero-text{display:flex;flex-direction:column;align-items:center;text-align:center}
+  .hero-text .cta{order:4;justify-content:center;margin-bottom:24px;width:100%}
+  .hero-text .intro{order:5;margin-bottom:0}
+  .hero-text h1,.hero-text .role,.hero-text .intro{width:100%}
+  .hero-text .facts{order:6;text-align:left;width:100%}
+  .avail{margin-bottom:16px}
   .case{grid-template-columns:1fr}
   .case-art{padding:18px 24px}
   .case-art span{font-size:36px}
@@ -148,7 +156,11 @@ nav ul a:hover{color:var(--teal)}
   .arch li:after{display:none}
   .mods{grid-template-columns:1fr 1fr}
   .job{grid-template-columns:1fr;gap:6px}
-  .cta .btn{flex:1 1 100%}
+  .cta .btn{flex:1 1 40%}
+  .cta .btn:first-child{flex-basis:100%}
+  .portrait{width:120px}
+  .hero-grid{gap:20px;padding-top:28px}
+  .role{margin:10px 0 18px}
   .brand span{display:none}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
